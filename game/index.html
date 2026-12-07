@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lighthouse Keeper's Last Watch - a point-and-click adventure</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: #14100c;
+    font-family: Georgia, "Times New Roman", serif; color: #f2e4bd;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  header { width: 960px; max-width: 96vw; padding: 10px 4px 6px; }
+  h1 { margin: 0; font-size: 24px; letter-spacing: 0.04em; color: #ffd97a; }
+  header p { margin: 2px 0 0; font-size: 13px; color: #c9b489; font-style: italic; }
+  #stage {
+    width: 960px; max-width: 96vw; height: auto; display: block;
+    border: 3px solid #d9a441; border-radius: 6px; background: #1d2a4a;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+  }
+  #cursor-label {
+    width: 960px; max-width: 96vw; padding: 5px 6px; font-size: 13px;
+    color: #ffd97a; min-height: 22px;
+  }
+  #dialogue-bar {
+    width: 960px; max-width: 96vw; background: #241a12; border: 2px solid #d9a441;
+    border-radius: 6px; padding: 10px 14px; min-height: 74px;
+  }
+  #speaker { font-weight: bold; color: #ffd97a; text-transform: uppercase; font-size: 13px; letter-spacing: 0.08em; }
+  #dialogue { margin: 4px 0 0; font-size: 17px; line-height: 1.35; }
+  #hint { width: 960px; max-width: 96vw; padding: 5px 6px; font-size: 13px; color: #9fc3d4; font-style: italic; }
+  #inventory {
+    width: 960px; max-width: 96vw; display: flex; gap: 10px; align-items: center;
+    background: #2e2018; border: 2px solid #7a5a36; border-radius: 6px;
+    padding: 8px 12px; margin-bottom: 14px; min-height: 62px;
+  }
+  .inv-label { font-size: 12px; letter-spacing: 0.12em; color: #c9b489; font-weight: bold; }
+  .inv-slot {
+    display: flex; align-items: center; gap: 8px; background: #4c3421; color: #f2e4bd;
+    border: 2px solid #7a5a36; border-radius: 6px; padding: 5px 10px 5px 5px;
+    font-family: inherit; font-size: 14px; cursor: pointer;
+  }
+  .inv-slot.selected { border-color: #ffd97a; background: #6d4c22; }
+  .inv-glyph {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 38px; height: 30px; border-radius: 4px; color: #241a12;
+    font-size: 10px; font-weight: bold; letter-spacing: 0.03em;
+  }
+  .inv-empty { font-style: italic; color: #c9b489; }
+  footer { font-size: 12px; color: #8a7f72; padding-bottom: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>The Lighthouse Keeper's Last Watch</h1>
+  <p>A point-and-click adventure: one storm, one dark lamp, one boat to save.</p>
+</header>
+<canvas id="stage" width="960" height="540"></canvas>
+<div id="cursor-label">Look around the lamp room</div>
+<div id="dialogue-bar">
+  <span id="speaker">Tomas</span>
+  <p id="dialogue">Mara! The storm took the light an hour ago.</p>
+</div>
+<div id="hint">Click a glowing hotspot, or pick an inventory item and use it somewhere.</div>
+<div id="inventory"></div>
+<footer>Talk to Tomas. Open the chest. Fill the can. Prime the wick. Light the lamp. Esc clears your hand, R restarts the night.</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
